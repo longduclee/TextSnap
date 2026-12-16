@@ -36,6 +36,8 @@ jobs:
 
       - name: Build APK
         working-directory: ${{ env.PROJECT_DIR }}
+        env:
+          TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
         run: ./gradlew assembleRelease
 
       - name: Upload APK artifact
